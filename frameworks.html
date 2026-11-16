@@ -287,7 +287,7 @@
     /* HOW IT WORKS STEPS */
     .steps {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
       margin: 2rem 0;
     }
@@ -610,7 +610,7 @@
       <div class="page-tag">Proprietary Frameworks</div>
       <h1>AOMS &amp; <span>ICM</span></h1>
       <p class="page-intro">
-        Two frameworks developed from 15 years of field practice across 28 industrial projects.
+        Two frameworks developed from over 16 years of field practice across 28 industrial projects.
         Both are peer-reviewed, field-tested, and designed to address specific,
         measurable gaps in U.S. industrial infrastructure.
       </p>
@@ -635,15 +635,15 @@
           <p>
             AOMS is a predictive maintenance framework structured around
             <strong>ISO 13374 Parts 1 through 4</strong>, incorporating ISO 20816-3:2022,
-            IEEE 1415-2006, ANSI/ISA-18.2-2016, and ISA-TR18.2.3-2024. It integrates
-            <strong>Industrial IoT sensor networks</strong> with <strong>machine learning diagnostics</strong>
-            to detect equipment degradation before failure occurs, converting reactive
-            maintenance schedules into data-driven, condition-based interventions
+            IEEE 1415-2006, ANSI/ISA-18.2-2016, and ISA-TR18.2.3-2024. It runs at the edge,
+            inside existing PLC and SCADA systems, and uses <strong>state-aware statistical anomaly
+            detection</strong> to catch equipment degradation before failure occurs, converting
+            reactive maintenance schedules into data-driven, condition-based interventions
             specifically validated for food processing environments.
           </p>
           <p>
-            AOMS was developed and validated across 28 manufacturing facilities in 13 countries,
-            including 14 food and beverage manufacturing plants within a single multinational
+            AOMS was developed from field data across 28 projects in 13 countries, and
+            validated in 14 food and beverage manufacturing plants within a single multinational
             network. It does not require full infrastructure replacement. It layers onto
             existing PLC and SCADA systems, making it practical for U.S. small and
             medium-sized food manufacturing enterprises (SMFMEs) that cannot afford
@@ -670,31 +670,36 @@
           <div class="ps-label">The Solution</div>
           <h3>AOMS Detects Failure Before It Happens</h3>
           <p>
-            By placing IIoT sensors at critical process points and feeding that data
-            into trained ML diagnostic models, AOMS identifies anomalies 48 to 72 hours
-            before they become failures. Maintenance teams receive prioritized alerts,
-            allowing targeted interventions rather than full-line shutdowns.
+            Sensors on critical machinery feed a statistical model of normal operation for
+            each process state. AOMS flags bearing wear, insulation breakdown, and pump
+            cavitation weeks before failure. Maintenance teams fix the exact component
+            during the next planned sanitation window, rather than during a full-line shutdown.
           </p>
         </div>
       </div>
 
       <!-- HOW IT WORKS -->
-      <h3 style="margin: 2rem 0 0.5rem; color: var(--muted); font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400;">How AOMS Works</h3>
+      <h3 style="margin: 2rem 0 0.5rem; color: var(--muted); font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400;">How AOMS Works &mdash; Four Layers</h3>
       <div class="steps">
         <div class="step-card">
-          <div class="step-num">STEP 01</div>
-          <h4>Sensor Integration</h4>
-          <p>IIoT sensors attach to critical process equipment. They continuously stream vibration, temperature, pressure, and flow data to a central analytics layer.</p>
+          <div class="step-num">LAYER 01</div>
+          <h4>Data Acquisition &amp; Signal Conditioning</h4>
+          <p>Collects vibration, thermal, acoustic, and motor current signature analysis (MCSA) data from sensors on critical machinery.</p>
         </div>
         <div class="step-card">
-          <div class="step-num">STEP 02</div>
-          <h4>ML Diagnostics</h4>
-          <p>Machine learning models trained on equipment baseline data analyze incoming sensor streams in real time, flagging deviations that indicate early-stage degradation.</p>
+          <div class="step-num">LAYER 02</div>
+          <h4>State-Aware Anomaly Detection</h4>
+          <p>Uses multivariate Mahalanobis distance and statistical process control. The normal-operation baseline adjusts to the current process state, such as a clean-in-place wash cycle versus a production run, so normal speed changes do not trigger false alarms.</p>
         </div>
         <div class="step-card">
-          <div class="step-num">STEP 03</div>
-          <h4>Prioritized Alerts</h4>
-          <p>Maintenance teams receive ranked alerts with failure probability scores, expected time-to-failure estimates, and recommended interventions. No false-alarm overload.</p>
+          <div class="step-num">LAYER 03</div>
+          <h4>Predictive Failure Diagnostics</h4>
+          <p>Isolates early-stage bearing degradation, insulation breakdown, and pump cavitation weeks before structural failure.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">LAYER 04</div>
+          <h4>Operator Advisory</h4>
+          <p>Sends real-time guidance to plant-floor HMIs and mobile devices, telling maintenance staff which component needs attention during the next planned sanitation window.</p>
         </div>
       </div>
 
@@ -748,7 +753,7 @@
           <div class="framework-id">
             <div class="fw-tag">Integrated Competitiveness Model</div>
             <div class="fw-name">ICM</div>
-            <div class="fw-full">Bridging Industry 4.0 and Industry 5.0 in Manufacturing</div>
+            <div class="fw-full">An Enhanced Six-Domain Framework Bridging Industry 4.0 and Industry 5.0 in Food Manufacturing</div>
           </div>
         </div>
         <div class="framework-body">
@@ -832,10 +837,14 @@
         </div>
       </div>
 
-      <p style="margin-top: 2rem; font-size: 0.85rem; color: var(--muted);">
-        For the full peer-reviewed publication record connected to this body of work,
-        <a href="research.html" style="color: var(--gold); text-decoration: none;">visit the Research page &#8594;</a>
-      </p>
+      <div style="margin-top:2rem;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:4px;padding:1.4rem 1.6rem;">
+        <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--gold);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.5rem;">Published &mdash; Springer Nature, June 2026</div>
+        <div style="font-size:0.95rem;color:var(--white);font-weight:600;line-height:1.5;margin-bottom:0.4rem;">Integrated Competitiveness Model for Food Manufacturing: An Enhanced Six-Domain Framework Bridging Industry 4.0 and Industry 5.0</div>
+        <div style="font-size:0.84rem;color:var(--muted);line-height:1.75;margin-bottom:0.7rem;">The International Journal of Advanced Manufacturing Technology, Vol. 145, Issue 5, pp. 3455&ndash;3467.</div>
+        <a href="https://doi.org/10.1007/s00170-026-18521-8" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);text-decoration:none;">&#8599; DOI: 10.1007/s00170-026-18521-8</a>
+        &nbsp;&nbsp;
+        <a href="research.html" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);text-decoration:none;">Full publication record &#8594;</a>
+      </div>
 
       <!-- ICM IMAGES -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;">
@@ -881,7 +890,7 @@
         </div>
         <div class="comparison-row">
           <div>Core Technology</div>
-          <div>IIoT + Machine Learning</div>
+          <div>Edge-based state-aware anomaly detection</div>
           <div>Six-domain assessment model</div>
         </div>
         <div class="comparison-row">
