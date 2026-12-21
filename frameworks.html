@@ -287,7 +287,7 @@
     /* HOW IT WORKS STEPS */
     .steps {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
       margin: 2rem 0;
     }
@@ -610,7 +610,7 @@
       <div class="page-tag">Proprietary Frameworks</div>
       <h1>AOMS &amp; <span>ICM</span></h1>
       <p class="page-intro">
-        Two frameworks developed from over 16 years of field practice across 28 industrial projects.
+        Two frameworks developed from more than 14 years of field practice across 28 major projects.
         Both are peer-reviewed, field-tested, and designed to address specific,
         measurable gaps in U.S. industrial infrastructure.
       </p>
@@ -633,21 +633,25 @@
         </div>
         <div class="framework-body">
           <p>
-            AOMS is a predictive maintenance framework structured around
-            <strong>ISO 13374 Parts 1 through 4</strong>, incorporating ISO 20816-3:2022,
-            IEEE 1415-2006, ANSI/ISA-18.2-2016, and ISA-TR18.2.3-2024. It runs at the edge,
-            inside existing PLC and SCADA systems, and uses <strong>state-aware statistical anomaly
-            detection</strong> to catch equipment degradation before failure occurs, converting
-            reactive maintenance schedules into data-driven, condition-based interventions
-            specifically validated for food processing environments.
+            Equipment failures in industrial food processing reduce plant availability and
+            drive up maintenance needs. AOMS addresses this by combining equipment condition
+            monitoring with existing industrial automation and maintenance-management systems,
+            giving plants clearer visibility of operations and better maintainability decisions.
+            Built on the <strong>ISO 13374 functional architecture</strong>, AOMS is a
+            <strong>five-phase framework</strong> integrating industrial sensing, signal processing,
+            equipment-specific diagnostic thresholds, operating-mode-dependent condition
+            assessments, SCADA-historian information exchange, and CMMS-supported maintenance
+            workflows.
           </p>
           <p>
-            AOMS was developed from field data across 28 projects in 13 countries, and
-            validated in 14 food and beverage manufacturing plants within a single multinational
-            network. It does not require full infrastructure replacement. It layers onto
-            existing PLC and SCADA systems, making it practical for U.S. small and
-            medium-sized food manufacturing enterprises (SMFMEs) that cannot afford
-            complete system overhauls.
+            AOMS was applied in three industrial case studies: a <strong>margarine production
+            plant</strong>, a <strong>14-facility edible oil processing network</strong>, and a
+            <strong>multi-country maintenance operation in Tanzania, Indonesia, and Nigeria</strong>.
+            In the first case study, overall equipment effectiveness (OEE) rose from
+            <strong>68% before the intervention to 87% after</strong>, a 19-point gain, or about
+            27.9% above baseline. The other deployments documented lower unplanned downtime
+            and energy use. Because the framework layers onto existing PLC, SCADA, and historian
+            systems, plants adopt it without replacing their infrastructure.
           </p>
         </div>
       </div>
@@ -670,36 +674,42 @@
           <div class="ps-label">The Solution</div>
           <h3>AOMS Detects Failure Before It Happens</h3>
           <p>
-            Sensors on critical machinery feed a statistical model of normal operation for
-            each process state. AOMS flags bearing wear, insulation breakdown, and pump
-            cavitation weeks before failure. Maintenance teams fix the exact component
-            during the next planned sanitation window, rather than during a full-line shutdown.
+            Sensors on critical machinery feed processed signals into diagnostic thresholds
+            set for each equipment type. When a reading crosses a threshold, AOMS passes the
+            alert through the SCADA historian into the maintenance management system as a
+            work order. Teams fix the exact component during the next planned window, rather
+            than during a full-line shutdown.
           </p>
         </div>
       </div>
 
       <!-- HOW IT WORKS -->
-      <h3 style="margin: 2rem 0 0.5rem; color: var(--muted); font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400;">How AOMS Works &mdash; Four Layers</h3>
+      <h3 style="margin: 2rem 0 0.5rem; color: var(--muted); font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400;">How AOMS Works &mdash; Five Phases</h3>
       <div class="steps">
         <div class="step-card">
-          <div class="step-num">LAYER 01</div>
-          <h4>Data Acquisition &amp; Signal Conditioning</h4>
-          <p>Collects vibration, thermal, acoustic, and motor current signature analysis (MCSA) data from sensors on critical machinery.</p>
+          <div class="step-num">PHASE 01</div>
+          <h4>Industrial Sensing</h4>
+          <p>Collects vibration, thermal, and electrical data from sensors on critical process equipment.</p>
         </div>
         <div class="step-card">
-          <div class="step-num">LAYER 02</div>
-          <h4>State-Aware Anomaly Detection</h4>
-          <p>Uses multivariate Mahalanobis distance and statistical process control. The normal-operation baseline adjusts to the current process state, such as a clean-in-place wash cycle versus a production run, so normal speed changes do not trigger false alarms.</p>
+          <div class="step-num">PHASE 02</div>
+          <h4>Signal Processing</h4>
+          <p>Conditions and processes raw sensor signals into usable condition indicators, aligned with ISO 13374 data manipulation.</p>
         </div>
         <div class="step-card">
-          <div class="step-num">LAYER 03</div>
-          <h4>Predictive Failure Diagnostics</h4>
-          <p>Isolates early-stage bearing degradation, insulation breakdown, and pump cavitation weeks before structural failure.</p>
+          <div class="step-num">PHASE 03</div>
+          <h4>Equipment-Specific Diagnostic Thresholds</h4>
+          <p>Applies diagnostic limits set for each equipment class, with condition assessments that adjust to the current operating mode, aligned with ISO 20816-3:2022 and ANSI/ISA-18.2-2016 alarm management.</p>
         </div>
         <div class="step-card">
-          <div class="step-num">LAYER 04</div>
-          <h4>Operator Advisory</h4>
-          <p>Sends real-time guidance to plant-floor HMIs and mobile devices, telling maintenance staff which component needs attention during the next planned sanitation window.</p>
+          <div class="step-num">PHASE 04</div>
+          <h4>SCADA-Historian Data Exchange</h4>
+          <p>Moves condition data and alerts between SCADA and the plant historian, so operators and engineers see one trusted record.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">PHASE 05</div>
+          <h4>CMMS-Supported Maintenance Workflows</h4>
+          <p>Turns alerts into prioritized work orders in the maintenance management system, closing the loop from detection to repair.</p>
         </div>
       </div>
 
@@ -719,10 +729,14 @@
         </div>
       </div>
 
-      <p style="margin-top: 2rem; font-size: 0.85rem; color: var(--muted);">
-        For the full peer-reviewed publication record connected to this body of work,
-        <a href="research.html" style="color: var(--gold); text-decoration: none;">visit the Research page &#8594;</a>
-      </p>
+      <div style="margin-top:2rem;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:4px;padding:1.4rem 1.6rem;">
+        <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--gold);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.5rem;">Published &mdash; Springer Nature, December 2026</div>
+        <div style="font-size:0.95rem;color:var(--white);font-weight:600;line-height:1.5;margin-bottom:0.4rem;">An ISO 13,374-Aligned Framework for Industrial Condition Monitoring and Maintenance Integration: Multi-Site Observational Evidence from Food Processing</div>
+        <div style="font-size:0.84rem;color:var(--muted);line-height:1.75;margin-bottom:0.7rem;">The International Journal of Advanced Manufacturing Technology.</div>
+        <a href="https://doi.org/10.1007/s00170-026-19424-4" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);text-decoration:none;">&#8599; DOI: 10.1007/s00170-026-19424-4</a>
+        &nbsp;&nbsp;
+        <a href="research.html" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);text-decoration:none;">Full publication record &#8594;</a>
+      </div>
 
       <!-- AOMS IMAGES -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;">
@@ -890,7 +904,7 @@
         </div>
         <div class="comparison-row">
           <div>Core Technology</div>
-          <div>Edge-based state-aware anomaly detection</div>
+          <div>ISO 13374 condition monitoring with equipment-specific thresholds</div>
           <div>Six-domain assessment model</div>
         </div>
         <div class="comparison-row">
@@ -917,7 +931,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Former Technical Managing Director, Casabeck Engineering Services
+    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Senior Electrical &amp; Industrial Automation Engineer
       &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
     <p style="margin-top:0.5rem; font-size: 0.7rem; opacity: 0.5;">Woodbridge, Virginia, USA</p>
   </footer>
