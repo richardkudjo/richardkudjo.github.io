@@ -602,6 +602,31 @@
       .metrics-row { grid-template-columns: 1fr 1fr !important; }
     }
   </style>
+  <style>
+    /* Print settings only: the page looks the same on screen */
+    @page { size: Letter portrait; margin: 0.45in; }
+    @media print {
+      body { zoom: 0.9; }
+      section { padding-top: 1.4rem !important; padding-bottom: 1.4rem !important; }
+      .section-inner { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+      nav { position: static !important; padding: 0 0.5rem !important; }
+      nav a { letter-spacing: 0.02em !important; }
+      .page-header { padding: 2.2rem 2rem 1.6rem !important; }
+      .framework-id { min-width: 0 !important; flex: 1 1 0 !important; }
+      .fw-full { white-space: normal !important; }
+      .framework-block { margin-bottom: 1.5rem !important; overflow: visible !important; }
+      .steps, .domain-grid, .ps-grid, .metrics-row { margin: 1.1rem 0 !important; }
+      .steps, .domain-grid { grid-template-columns: 1fr 1fr !important; }
+      .metrics-row { grid-template-columns: repeat(4, 1fr) !important; }
+      .metric-chip { padding-left: 0.4rem !important; padding-right: 0.4rem !important; }
+      .metric-chip .mn { font-size: 1.15rem !important; }
+      .comparison { margin-top: 1.2rem !important; overflow: visible !important; }
+      h1, h2, h3, h4, .section-label, .comparison-header { break-after: avoid; }
+      .step-card, .domain-card, .ps-cell, .comparison-row, .metric-chip, .framework-header, figure, img, footer { break-inside: avoid; }
+      p, li { orphans: 3; widows: 3; }
+      footer { padding: 0.8rem 1rem !important; }
+    }
+  </style>
 </head>
 <body>
 
