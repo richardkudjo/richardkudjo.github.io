@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Implementation Guide | Richard Kudjo Akrong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #080d14;
+      --bg2:       #0e1520;
+      --bg3:       #131c2b;
+      --gold:      #c8a96e;
+      --gold-dim:  #8a7248;
+      --white:     #f0ece3;
+      --muted:     #7a8499;
+      --border:    #1e2d42;
+      --accent:    #2563a8;
+      --font-head: 'Fraunces', Georgia, serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(8, 13, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+      height: 62px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a.active {
+      color: var(--white);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 130px 2rem 4rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(37, 99, 168, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 168, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .page-header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .page-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .page-tag::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .page-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    /* SECTIONS */
+    section { padding: 4.5rem 2rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    /* PAPER CARD */
+    .paper-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      transition: border-color 0.25s;
+    }
+
+    .paper-card:hover { border-color: var(--gold-dim); }
+
+    .paper-card-header {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .paper-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.35rem 0.6rem;
+      flex-shrink: 0;
+      letter-spacing: 0.08em;
+    }
+
+    .paper-journal {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .paper-date {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gold-dim);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .paper-card-body {
+      padding: 2rem;
+      background: var(--bg);
+    }
+
+    .paper-title {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.35;
+      margin-bottom: 1rem;
+    }
+
+    .paper-abstract {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .paper-abstract strong { color: var(--white); font-weight: 600; }
+
+    .paper-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .meta-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.3rem 0.7rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .meta-chip span { color: var(--white); }
+
+    .paper-doi {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--gold-dim);
+      border-radius: 2px;
+      padding: 0.3rem 0.75rem;
+      transition: background 0.2s, color 0.2s;
+      margin-top: 0.25rem;
+    }
+
+    .paper-doi:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    /* KEY FINDINGS */
+    .findings {
+      margin: 1.5rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .finding-chip {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--gold);
+      border-radius: 3px;
+      padding: 0.9rem 1rem;
+    }
+
+    .finding-chip .fv {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .finding-chip .fl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* DIVIDER */
+    hr.section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* SERVICE SECTION */
+    .service-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+
+    .service-card:hover { border-color: var(--gold-dim); }
+
+    .service-icon {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--gold);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.3rem 0.5rem;
+      flex-shrink: 0;
+      letter-spacing: 0.05em;
+      margin-top: 0.1rem;
+    }
+
+    .service-card h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+      font-family: var(--font-body);
+    }
+
+    .service-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* RESEARCH SCOPE BANNER */
+    .scope-banner {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .scope-banner p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .scope-banner strong { color: var(--white); }
+
+    /* PAGE NAV */
+    .page-nav {
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .page-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+    }
+
+    .page-nav a:hover { opacity: 0.7; }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.74rem; }
+      .findings { grid-template-columns: 1fr 1fr; }
+      .paper-card-header { flex-wrap: wrap; gap: 0.75rem; }
+      .paper-date { margin-left: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .findings { grid-template-columns: 1fr; }
+      .nav-links { gap: 0.6rem; }
+      .nav-links a { font-size: 0.68rem; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-tag   { animation: fadeUp 0.45s ease both 0.1s; }
+    h1          { animation: fadeUp 0.45s ease both 0.2s; }
+    .page-intro { animation: fadeUp 0.45s ease both 0.32s; }
+
+    /* GUIDE */
+    .g p { font-size: 0.94rem; color: var(--muted); line-height: 1.85; margin-bottom: 1rem; max-width: 720px; }
+    .g p strong, .g li strong { color: var(--white); }
+    .g a { color: var(--gold); }
+    .g h2 { margin-top: 3.5rem; scroll-margin-top: 80px; }
+    .g h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--white); margin: 1.75rem 0 0.6rem; }
+    .g ul, .g ol { margin: 0 0 1.25rem 1.25rem; color: var(--muted); font-size: 0.92rem; line-height: 1.8; max-width: 720px; }
+    .g li { margin-bottom: 0.35rem; }
+    .g-num { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .g-toc { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem 1.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-bottom: 1rem; }
+    .g-toc .section-label { width: 100%; margin-bottom: 0.25rem; }
+    .g-toc a { font-size: 0.82rem; color: var(--muted); text-decoration: none; }
+    .g-toc a:hover { color: var(--gold); }
+    .g-steps { display: grid; gap: 0.5rem; margin: 1.5rem 0 0.75rem; }
+    .g-steps div { display: flex; align-items: baseline; gap: 0.9rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 0.75rem 1rem; color: var(--white); font-size: 0.9rem; }
+    .g-steps span { font-family: var(--font-mono); color: var(--gold); font-weight: 600; min-width: 1rem; }
+    .g-steps em { margin-left: auto; font-style: normal; font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold-dim); white-space: nowrap; }
+    .g-note { font-size: 0.82rem !important; }
+    .g-callout { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 4px; padding: 1.1rem 1.4rem; color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin: 1.5rem 0; max-width: 720px; }
+    .g-callout.warn { border-left-color: #c0573f; }
+    .g-done { border-top: 1px dashed var(--border); padding-top: 0.9rem; margin-top: 1.5rem; }
+    .g-check { list-style: none; margin-left: 0 !important; }
+    .g-check li { position: relative; padding-left: 1.7rem; }
+    .g-check li::before { content: ''; position: absolute; left: 0; top: 0.4rem; width: 0.85rem; height: 0.85rem; border: 1.5px solid var(--gold-dim); border-radius: 2px; }
+    .g-table { overflow-x: auto; margin: 1rem 0 1.5rem; border: 1px solid var(--border); border-radius: 4px; }
+    .g-table table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 520px; }
+    .g-table th { background: var(--bg3); color: var(--gold); font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); font-weight: 500; }
+    .g-table td { color: var(--muted); padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+    .g-table tr:last-child td { border-bottom: none; }
+    .g-table td:first-child { color: var(--white); }
+    .g-table tr.blank td { height: 2.2rem; }
+    .g-formula { font-family: var(--font-mono); font-size: 0.88rem; color: var(--white); background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 0.9rem 1.2rem; margin: 0.5rem 0 1rem; overflow-x: auto; white-space: nowrap; }
+    .g-example { font-size: 0.88rem; color: var(--muted); line-height: 1.8; background: var(--bg2); border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; max-width: 720px; }
+    .g-example strong { color: var(--gold); }
+    .g-fig { margin: 1.25rem 0 1.5rem; }
+    .g-fig img { width: 100%; max-width: 760px; display: block; background: #fff; border-radius: 6px; border: 1px solid var(--border); }
+    .g-fig figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; font-family: var(--font-mono); letter-spacing: 0.02em; }
+    .g-state { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 2px; border: 1px solid; white-space: nowrap; }
+    .s-n { color: #6fae7f; border-color: #3d6b49; }
+    .s-a { color: #d7b45a; border-color: #7a6630; }
+    .s-w { color: #e08b4f; border-color: #7d4d2b; }
+    .s-c { color: #e06565; border-color: #7d3535; }
+    .s-u { color: var(--muted); border-color: var(--border); }
+    .g-scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 1rem 0 1.25rem; }
+    .g-scale div { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 0.8rem; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .g-scale span { display: block; font-family: var(--font-head); font-size: 1.4rem; color: var(--gold); font-weight: 700; }
+    .g-refs li { font-size: 0.84rem; }
+    @media (max-width: 768px) {
+      .g-scale { grid-template-columns: 1fr 1fr; }
+      .g-steps div { flex-wrap: wrap; }
+      .g-steps em { margin-left: 1.9rem; white-space: normal; }
+    }
+    /* MOBILE NAV */
+    @media (max-width: 640px) {
+      nav { height: auto; flex-wrap: wrap; padding: 0.7rem 1rem; gap: 0.4rem; }
+      .nav-links { flex-wrap: wrap; gap: 0.35rem 0.9rem !important; }
+      .nav-links a { font-size: 0.7rem !important; }
+      .hero { padding-top: 150px !important; }
+      .page-header { padding-top: 160px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">RKA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="frameworks.html">Frameworks</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="guide.html" class="active">Guide</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="page-header-inner">
+      <div class="page-tag">Free Implementation Guide</div>
+      <h1>AOMS &amp; ICM for <span>Small Food Plants</span></h1>
+      <p class="page-intro">
+        A step-by-step guide to catching equipment problems early, using the control system a
+        plant already has. Written for plant managers, maintenance leads, and controls technicians.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-inner g">
+
+      <div class="g-toc">
+        <div class="section-label">On this page</div>
+        <a href="#who">Who this guide is for</a>
+        <a href="#plain">The two frameworks in plain terms</a>
+        <a href="#s1">1. Check readiness</a>
+        <a href="#s2">2. Choose equipment</a>
+        <a href="#s3">3. Measure the baseline</a>
+        <a href="#s4">4. Install monitoring</a>
+        <a href="#s5">5. Set alerts</a>
+        <a href="#s6">6. Alerts to maintenance work</a>
+        <a href="#s7">7. Check results</a>
+        <a href="#icm">Use ICM next</a>
+        <a href="#pf">Power factor check</a>
+        <a href="#training">Training curriculum</a>
+        <a href="#templates">Templates</a>
+        <a href="#limits">Limits and safety</a>
+        <a href="#help">Where to get help</a>
+      </div>
+
+      <h2 id="who">Who this guide is for</h2>
+      <p>This guide helps a small or medium-sized food plant catch equipment problems early, using the control system it already has. It is written for plant managers, maintenance leads, and controls technicians.</p>
+      <p>You do not need a data science team or a new control system. You do need one person who owns the work, a few hours of maintenance time each week, and permission to connect sensors.</p>
+      <p>Start small. Pick three to five machines, follow the seven steps, and expand only when the results hold up. Expect the first round to take about six months, because a fair before-and-after comparison needs time.</p>
+
+      <div class="g-steps">
+        <div><span>1</span>Check readiness and name the team <em>weeks 1&ndash;2</em></div>
+        <div><span>2</span>Choose the equipment that matters most <em>weeks 2&ndash;3</em></div>
+        <div><span>3</span>Measure the baseline before changing anything <em>weeks 3&ndash;8</em></div>
+        <div><span>4</span>Install monitoring and connect the data securely <em>weeks 5&ndash;10</em></div>
+        <div><span>5</span>Set alerts people will act on <em>weeks 10&ndash;12</em></div>
+        <div><span>6</span>Turn alerts into maintenance work <em>from week 12</em></div>
+        <div><span>7</span>Check results and decide what comes next <em>monthly, decision at about week 26</em></div>
+      </div>
+      <p class="g-note">The week numbers are a planning example. A plant with good records may move faster, and one without them should allow more time for step 3.</p>
+
+      <h2 id="plain">The two frameworks in plain terms</h2>
+      <p><strong>AOMS tells you which machine needs attention. ICM tells you what the plant should improve next.</strong> Use AOMS first, because it gives quick, visible results on a few machines.</p>
+      <p><strong>Automated Operations Management System (AOMS)</strong> watches the condition of key equipment. Sensors measure things like vibration, temperature, and motor current. AOMS compares each reading with that machine&rsquo;s own normal range, sorts it into one of four states, and passes anything unusual to maintenance. It is organized around ISO 13374, the standard for machine condition monitoring. The method is described in <a href="https://doi.org/10.1007/s00170-026-19424-4" target="_blank" rel="noopener">The International Journal of Advanced Manufacturing Technology (2026)</a>.</p>
+      <p><strong>Integrated Competitiveness Model (ICM)</strong> looks at the whole plant across six areas, from process know-how to cybersecurity, and helps you choose an order for improvements. It is described in <a href="https://doi.org/10.1007/s00170-026-18521-8" target="_blank" rel="noopener">the same journal (2026)</a>.</p>
+      <div class="g-callout">AOMS as published uses fixed, written rules, not machine learning. That suits a small plant: anyone on the team can see why an alert was raised, and change the rule if it is wrong. An alert means a reading left its normal range. It does not give the probability of failure or the days left before one.</div>
+
+      <h2 id="s1"><span class="g-num">Step 1</span>Check readiness and name the team</h2>
+      <p>You are ready to start when you can answer yes to the first five items below. The rest can be fixed during the project.</p>
+      <ul class="g-check">
+        <li>One person has clear responsibility for the project</li>
+        <li>Management has agreed to protect maintenance time for it</li>
+        <li>There is a list of the plant&rsquo;s main equipment</li>
+        <li>Downtime is recorded somewhere, even on paper</li>
+        <li>Someone is authorized to approve connections to the control network</li>
+        <li>Work orders are tracked in software or a shared spreadsheet</li>
+        <li>Control system passwords and backups are under someone&rsquo;s control</li>
+        <li>The food safety lead knows the project is starting</li>
+      </ul>
+      <p>In a small plant, one person may hold several of these roles:</p>
+      <div class="g-table"><table>
+        <tr><th>Role</th><th>What they do</th><th>Time needed (typical)</th></tr>
+        <tr><td>Project owner</td><td>Runs the plan, removes obstacles, reports results</td><td>3&ndash;4 hours a week</td></tr>
+        <tr><td>Maintenance lead</td><td>Chooses machines, responds to alerts, records findings</td><td>3&ndash;5 hours a week</td></tr>
+        <tr><td>Controls or IT contact</td><td>Connects data, protects the network</td><td>2&ndash;4 hours a week during setup</td></tr>
+        <tr><td>Food safety lead</td><td>Checks hygiene, washdown, and record-keeping needs</td><td>1 hour a week</td></tr>
+        <tr><td>Line operators</td><td>Report what they see, hear, and smell</td><td>Part of normal rounds</td></tr>
+      </table></div>
+      <p class="g-done"><strong>Finished when:</strong> the roles are filled by name, and the owner has a date for the first monthly review.</p>
+
+      <h2 id="s2"><span class="g-num">Step 2</span>Choose the equipment that matters most</h2>
+      <p>Score each candidate machine from 1 (low) to 3 (high) on five questions, then start with the three to five highest totals.</p>
+      <div class="g-table"><table>
+        <tr><th>Question</th><th>1</th><th>2</th><th>3</th></tr>
+        <tr><td>Could a failure affect food safety?</td><td>No</td><td>Indirectly</td><td>Directly</td></tr>
+        <tr><td>Could a failure hurt someone?</td><td>Unlikely</td><td>Possible</td><td>Serious risk</td></tr>
+        <tr><td>How much production stops?</td><td>Little or none</td><td>One line</td><td>Several lines or the plant</td></tr>
+        <tr><td>How often has it failed in two years?</td><td>Never</td><td>Once or twice</td><td>Three times or more</td></tr>
+        <tr><td>How long is a repair?</td><td>Under 2 hours</td><td>Within a shift</td><td>Longer, or parts are hard to get</td></tr>
+      </table></div>
+      <p>Here is a made-up example:</p>
+      <div class="g-table"><table>
+        <tr><th>Machine</th><th>Food safety</th><th>Injury</th><th>Production</th><th>Failures</th><th>Repair</th><th>Total</th></tr>
+        <tr><td>Refrigeration compressor</td><td>3</td><td>3</td><td>3</td><td>1</td><td>3</td><td><strong>13</strong></td></tr>
+        <tr><td>Homogenizer</td><td>3</td><td>2</td><td>3</td><td>2</td><td>3</td><td><strong>13</strong></td></tr>
+        <tr><td>CIP supply pump</td><td>3</td><td>1</td><td>2</td><td>3</td><td>1</td><td><strong>10</strong></td></tr>
+        <tr><td>Case conveyor</td><td>1</td><td>1</td><td>2</td><td>3</td><td>1</td><td><strong>8</strong></td></tr>
+      </table></div>
+      <p>This plant would start with the compressor, homogenizer, and CIP pump. Two rules override the score:</p>
+      <ul>
+        <li>Any machine that scores 3 for food safety or injury gets a review, even if its total is low.</li>
+        <li>If a machine fails for a known, fixable reason, fix that first. Monitoring does not replace a needed repair.</li>
+      </ul>
+      <p>For each chosen machine, write down the two or three ways it usually fails and what you would notice first. That list decides which sensors you need.</p>
+      <p class="g-done"><strong>Finished when:</strong> three to five machines are chosen, each with its likely failures written down.</p>
+
+      <h2 id="s3"><span class="g-num">Step 3</span>Measure the baseline</h2>
+      <p>Record how the plant performs today, before you change anything. Without this, no one can tell whether the project worked.</p>
+      <h3>Plant performance</h3>
+      <p>Collect at least three months of records for the chosen lines. Six months is better, especially if production is seasonal.</p>
+      <div class="g-table"><table>
+        <tr><th>Measure</th><th>How to calculate it</th><th>Where to find it</th></tr>
+        <tr><td>Unplanned downtime</td><td>Hours stopped without a plan, per month</td><td>Downtime log, shift reports</td></tr>
+        <tr><td>Overall equipment effectiveness (OEE)</td><td>Availability &times; performance &times; quality</td><td>Production and scrap records</td></tr>
+        <tr><td>Emergency repairs</td><td>Unplanned work orders per month</td><td>Maintenance records</td></tr>
+        <tr><td>Planned maintenance completed</td><td>Work orders done &divide; work orders due</td><td>Maintenance records</td></tr>
+        <tr><td>Product waste</td><td>Scrapped weight &divide; produced weight</td><td>Scrap records</td></tr>
+        <tr><td>Energy per unit</td><td>kWh &divide; units or tons produced</td><td>Utility bills, submeters</td></tr>
+      </table></div>
+      <p>OEE is one number for how well a line runs:</p>
+      <div class="g-formula">OEE = availability &times; performance &times; quality</div>
+      <div class="g-example"><strong>Worked example.</strong> A line is scheduled for 480 minutes and stops for 60, so availability is 420 &divide; 480 = 87.5%. It could make 42,000 units in 420 minutes but makes 35,700, so performance is 85%. Of those, 34,986 are good, so quality is 98%. OEE is 0.875 &times; 0.85 &times; 0.98 = 72.9%.</div>
+      <h3>Machine condition</h3>
+      <p>Once sensors are in place (step 4), record each machine&rsquo;s normal readings while it is healthy. Aim for at least four weeks. Keep a separate baseline for each way the machine runs:</p>
+      <ul>
+        <li>Production, by product or speed if these differ a lot</li>
+        <li>Start-up and shutdown</li>
+        <li>Cleaning-in-place (CIP)</li>
+        <li>Idle</li>
+      </ul>
+      <p>A pump behaves differently during CIP than in production. Mixing the two is a common cause of false alerts. Do not build a baseline on a faulty machine. Inspect it first, and repair known problems.</p>
+      <p class="g-done"><strong>Finished when:</strong> the baseline sheet is filled in, dated, and signed off by the project owner.</p>
+
+      <h2 id="s4"><span class="g-num">Step 4</span>Install monitoring and connect the data securely</h2>
+      <p>Choose sensors for the failures you listed in step 2, not for everything that can be measured. Two or three well-chosen readings per machine are enough to begin.</p>
+      <div class="g-table"><table>
+        <tr><th>Equipment</th><th>Watch for</th><th>Useful readings</th></tr>
+        <tr><td>Pumps</td><td>Worn bearings, seal problems, cavitation</td><td>Vibration, pressure, flow, motor current</td></tr>
+        <tr><td>Electric motors</td><td>Worn bearings, overheating, electrical faults</td><td>Vibration, temperature, motor current</td></tr>
+        <tr><td>Compressors</td><td>Bearing wear, valve problems, overload</td><td>Vibration, pressure, temperature, motor current</td></tr>
+        <tr><td>Homogenizers</td><td>Bearing and valve wear, unstable pressure</td><td>Vibration, pressure, temperature</td></tr>
+        <tr><td>Centrifuges and separators</td><td>Imbalance, bearing wear</td><td>Vibration, speed</td></tr>
+        <tr><td>Conveyors and gearboxes</td><td>Gear and bearing wear, jams</td><td>Vibration, motor current</td></tr>
+      </table></div>
+      <h3>Before anyone installs a sensor</h3>
+      <ul>
+        <li>Lock out and tag out the machine. Only qualified people open electrical panels.</li>
+        <li>Use washdown-rated sensors (IP67 or IP69K) and food-safe mounting where hoses, steam, or chemicals are used.</li>
+        <li>In areas with flammable vapors or combustible dust, use only equipment certified for that area. Get an expert to confirm it.</li>
+        <li>Keep sensors and cables away from product contact surfaces, and have the food safety lead approve each location.</li>
+        <li>Put vibration sensors on solid metal close to the bearing, and always in the same spot.</li>
+      </ul>
+      <h3>Connect the data without opening a door to attackers</h3>
+      <p>The monitoring system should read from your controls and never write to them.</p>
+      <figure class="g-fig">
+        <img src="images/guide-secure-data-path.png" alt="Diagram: sensors and PLC/SCADA feed a monitoring unit on the control network; a firewall allows only the approved outbound path to the data history and maintenance system on the office network." loading="lazy" />
+        <figcaption>Readings leave the control network through one approved path. The office network cannot send commands back.</figcaption>
+      </figure>
+      <ul class="g-check">
+        <li>The connection to PLC and SCADA is read-only</li>
+        <li>A firewall separates the control network from the office network</li>
+        <li>Default passwords are changed on every new device</li>
+        <li>Remote access is off by default, and uses multi-factor login when needed</li>
+        <li>A backup of PLC and SCADA programs is stored offline</li>
+        <li>Each new device is on the equipment list, with an owner</li>
+      </ul>
+      <p>NIST publishes a free <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final" target="_blank" rel="noopener">Guide to Operational Technology Security (SP 800-82 Rev. 3)</a> that covers these points in detail.</p>
+      <p class="g-done"><strong>Finished when:</strong> each sensor gives believable readings for a full week, and the security list is complete.</p>
+
+      <h2 id="s5"><span class="g-num">Step 5</span>Set alerts people will act on</h2>
+      <p>An alert is worth having only if someone knows what to do when it arrives. A few good alerts beat many that get ignored.</p>
+      <h3>Set the first limit</h3>
+      <p>Compare each reading with that machine&rsquo;s own baseline, in the same operating mode. A simple starting limit is the average plus three standard deviations:</p>
+      <div class="g-formula">Advisory limit = baseline average + (3 &times; standard deviation)</div>
+      <div class="g-example"><strong>Worked example.</strong> In production, a pump&rsquo;s vibration averages 2.1 mm/s with a standard deviation of 0.2 mm/s. The advisory limit is 2.1 + (3 &times; 0.2) = 2.7 mm/s.</div>
+      <p>This is a starting point, not a proven setting for every machine. If the manufacturer or an applicable standard such as ISO 20816-3 gives a lower limit, use the lower one. Some faults make a reading fall, such as pressure or flow, so those need a lower limit as well.</p>
+      <h3>Ignore brief spikes</h3>
+      <p>Require the reading to stay over the limit several times in a row before raising an alert. Three checks in a row is a reasonable first try. Use fewer for machines that can fail fast, and more for noisy signals.</p>
+      <h3>Sort every reading into one state</h3>
+      <div class="g-table"><table>
+        <tr><th>State</th><th>What it means</th><th>What to do</th></tr>
+        <tr><td><span class="g-state s-n">Normal</span></td><td>Within the baseline for this mode</td><td>Keep monitoring</td></tr>
+        <tr><td><span class="g-state s-a">Advisory</span></td><td>Over the first limit and staying there</td><td>Look at the trend, confirm the operating mode, check on the next round</td></tr>
+        <tr><td><span class="g-state s-w">Warning</span></td><td>Clearly abnormal, or two readings agree</td><td>Inspect soon and plan the repair</td></tr>
+        <tr><td><span class="g-state s-c">Critical</span></td><td>At the manufacturer&rsquo;s limit, or rising fast</td><td>Get an engineering decision now, and follow the plant&rsquo;s stop procedure</td></tr>
+        <tr><td><span class="g-state s-u">Unavailable</span></td><td>Sensor missing, frozen, or giving impossible values</td><td>Fix the sensor; never treat this as normal</td></tr>
+      </table></div>
+      <p>Set the time allowed for each response yourself, based on how quickly the machine can fail.</p>
+      <h3>Check each alert before you switch it on</h3>
+      <p>For every alert, write one line for each question:</p>
+      <ol>
+        <li>What failure does it warn about?</li>
+        <li>What happens if no one responds?</li>
+        <li>Who responds, and how quickly?</li>
+        <li>What is the first thing they check?</li>
+      </ol>
+      <p>If you cannot answer all four, do not switch the alert on.</p>
+      <div class="g-callout warn">Pause production limits during start-up, shutdown, and CIP, or use the baseline for that mode. Monitoring alerts must never disable, delay, or replace safety interlocks, emergency stops, or machine protection.</div>
+      <p class="g-done"><strong>Finished when:</strong> every active alert has an owner, a response time, and a first check.</p>
+
+      <h2 id="s6"><span class="g-num">Step 6</span>Turn alerts into maintenance work</h2>
+      <p>Link every advisory, warning, and critical alert to a person, a decision, and a written finding. This is the step that turns data into fewer breakdowns.</p>
+      <figure class="g-fig">
+        <img src="images/guide-alert-workflow.png" alt="Flowchart: alert raised, check whether the reading is real, inspect the machine, raise a work order, record the finding, compare after repair, monthly review, adjust the rule and save it as a new version." loading="lazy" />
+        <figcaption>Even a false alarm gets a finding, because it shows which rule needs work.</figcaption>
+      </figure>
+      <p>Record these details for each alert:</p>
+      <ul>
+        <li>Date, time, and machine</li>
+        <li>The reading, the limit, and the operating mode</li>
+        <li>The version of the rule that raised it</li>
+        <li>Who responded and when</li>
+        <li>The decision: repair, defer, decline, or still open</li>
+        <li>What the inspection found</li>
+        <li>The work order number</li>
+        <li>The reading after the repair, taken in the same operating mode</li>
+      </ul>
+      <p>Close each alert with one of four results: fault confirmed, no fault found, sensor or data problem, or unresolved. Leave an alert unresolved until someone has checked it. Never close it as a false alarm just because time has passed.</p>
+      <h3>Food safety records</h3>
+      <p>These records can support your food safety program, but they do not prove compliance on their own. Under 21 CFR Part 117, section 117.40 covers keeping equipment adequately maintained, and section 117.165 covers calibrating monitoring and verification instruments. Some very small businesses follow modified requirements under section 117.5. Your preventive controls qualified individual should decide which AOMS records belong in the food safety plan.</p>
+      <p class="g-done"><strong>Finished when:</strong> ten alerts, or one full month of alerts, have gone from alert to written finding.</p>
+
+      <h2 id="s7"><span class="g-num">Step 7</span>Check results and decide what comes next</h2>
+      <p>Hold a 30-minute review every month, and make one clear decision after about six months: expand, adjust, or stop.</p>
+      <h3>Monthly review</h3>
+      <ol>
+        <li>How many alerts were there, and how many found a real fault?</li>
+        <li>Did any monitored machine fail without an alert? Why?</li>
+        <li>Which alerts wasted time, and what should change?</li>
+        <li>Are all sensors working, and is any calibration due?</li>
+        <li>Is any alert still unresolved?</li>
+      </ol>
+      <p>When you change a limit, save it as a new version with the date and the reason. Judge the new limit only on what happens afterwards, not on the event that made you change it.</p>
+      <h3>Six-month decision</h3>
+      <p>Compare the same measures you recorded in step 3, for the same lines and the same length of time.</p>
+      <div class="g-table"><table>
+        <tr><th>Decision</th><th>When it fits</th></tr>
+        <tr><td>Expand to more machines</td><td>Downtime or emergency repairs fell, alerts are mostly useful, and the team keeps up</td></tr>
+        <tr><td>Adjust and run three more months</td><td>Results are mixed, or the baseline was weak</td></tr>
+        <tr><td>Stop or change approach</td><td>Alerts are not acted on, or the failures are not ones sensors can see</td></tr>
+      </table></div>
+      <h3>Report results honestly</h3>
+      <ul>
+        <li>Use the plant&rsquo;s own records, not estimates.</li>
+        <li>Say what else changed in the same period, such as new equipment, staffing, or product mix. AOMS may be only part of the reason.</li>
+        <li>Keep the raw data, so someone else can check the numbers.</li>
+        <li>Do not promise another plant the same result.</li>
+      </ul>
+      <p class="g-done"><strong>Finished when:</strong> the project owner and management have signed the decision and its reasons.</p>
+
+      <h2 id="icm">Use ICM to plan the next improvements</h2>
+      <p>Once AOMS is working on a few machines, use ICM to see where the plant is weakest. Score each area from 0 to 3, and work on the lowest score that affects safety or production most.</p>
+      <div class="g-scale">
+        <div><span>0</span>Nothing in place</div>
+        <div><span>1</span>Done sometimes, or depends on one person</div>
+        <div><span>2</span>Done the same way every time, and written down</div>
+        <div><span>3</span>Measured and improved regularly</div>
+      </div>
+      <div class="g-table"><table>
+        <tr><th>Area</th><th>Ask yourself</th><th>Good first action</th></tr>
+        <tr><td>Food process know-how and people</td><td>Do operators know the limits that keep product safe, and why?</td><td>Post the key limits at each line, and review them with every shift</td></tr>
+        <tr><td>Automation and control</td><td>Can we see each line&rsquo;s status and history in one place?</td><td>List every PLC, screen, and program, then back them all up</td></tr>
+        <tr><td>Energy</td><td>Do we know what each line uses per unit made?</td><td>Add a submeter to the largest user</td></tr>
+        <tr><td>Safety engineering</td><td>Are interlocks and emergency stops tested on a schedule?</td><td>Set up a test calendar with signed records</td></tr>
+        <tr><td>Training and knowledge transfer</td><td>Could someone else run this if our expert left?</td><td>Name a backup for each critical task</td></tr>
+        <tr><td>Control system cybersecurity</td><td>Could a problem in the office reach the plant floor?</td><td>Separate the two networks</td></tr>
+      </table></div>
+      <p>Do this scoring as a group, with operators in the room. Repeat it every six months.</p>
+
+      <h2 id="pf">A quick energy check: power factor</h2>
+      <p>Many plants pay a penalty because large motors draw more current than they turn into useful work. Look for &ldquo;power factor&rdquo; or &ldquo;reactive demand&rdquo; on the utility bill. The size of a correction capacitor bank can be estimated like this, where PF is power factor:</p>
+      <div class="g-formula">Capacitor size (kVAR) = kW &times; [tan(arccos(PF now)) &minus; tan(arccos(PF target))]</div>
+      <div class="g-example"><strong>Worked example.</strong> A plant draws 300 kW at a power factor of 0.75 and wants 0.95. The estimate is 300 &times; (0.882 &minus; 0.329) = about 166 kVAR.</div>
+      <p>Use this only to decide whether a study is worthwhile. Variable-speed drives create harmonics that can damage capacitors, so have a qualified electrical engineer design the correction.</p>
+
+      <h2 id="training">Training curriculum for plant technicians</h2>
+      <p>This 24-hour course prepares a technician to run AOMS without outside help. Spread it over six to eight weeks, and use the plant&rsquo;s own machines for every exercise.</p>
+      <div class="g-table"><table>
+        <tr><th>Module</th><th>Hours</th><th>What they learn</th><th>Exercise</th><th>Passed when they can</th></tr>
+        <tr><td>1. How machines fail</td><td>4</td><td>Common failures in pumps, motors, compressors, and conveyors; safe work rules</td><td>Walk the plant and score five machines</td><td>Explain two likely failures for each chosen machine</td></tr>
+        <tr><td>2. Sensors and good data</td><td>6</td><td>What each sensor measures, where to mount it, how to spot bad data</td><td>Mount a sensor and record a baseline</td><td>Tell a sensor fault from a machine fault</td></tr>
+        <tr><td>3. PLC and SCADA basics</td><td>6</td><td>How signals reach the screen, operating modes, read-only access</td><td>Trace one signal from sensor to screen</td><td>Find the operating mode and trend for any machine</td></tr>
+        <tr><td>4. Alerts and response</td><td>4</td><td>Limits, repeated checks, the machine states, first checks</td><td>Set one alert and test it</td><td>Answer the four alert questions without help</td></tr>
+        <tr><td>5. Records and improvement</td><td>4</td><td>Findings, work orders, monthly review, changing a rule</td><td>Run a mock monthly review</td><td>Close three alerts with complete records</td></tr>
+      </table></div>
+      <h3>Skills sign-off</h3>
+      <p>The maintenance lead watches the technician do each task, then signs and dates it.</p>
+      <ul class="g-check">
+        <li>Locks out a machine and checks that it is safe</li>
+        <li>Mounts a vibration sensor correctly</li>
+        <li>Records a baseline for two operating modes</li>
+        <li>Identifies an unavailable or faulty sensor</li>
+        <li>Responds to an advisory and a warning</li>
+        <li>Writes a finding another person can understand</li>
+        <li>Compares readings before and after a repair</li>
+        <li>Explains why monitoring never replaces a safety interlock</li>
+      </ul>
+      <p>Train at least two people, so the system does not depend on one. Repeat the sign-off once a year and after any major change.</p>
+
+      <h2 id="templates">Templates</h2>
+      <p>Copy these tables into a spreadsheet or print them. The first row of each is a made-up example to replace.</p>
+      <h3>Equipment register</h3>
+      <div class="g-table"><table>
+        <tr><th>Machine</th><th>Location</th><th>Score</th><th>Likely failures</th><th>Sensors</th><th>Owner</th></tr>
+        <tr><td>CIP supply pump P-101</td><td>CIP room</td><td>10</td><td>Bearing wear, seal leak</td><td>Vibration, pressure</td><td>Maintenance lead</td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table></div>
+      <h3>Baseline sheet</h3>
+      <div class="g-table"><table>
+        <tr><th>Measure</th><th>Line or machine</th><th>Period</th><th>Baseline value</th><th>Source</th><th>Recorded by</th></tr>
+        <tr><td>Unplanned downtime</td><td>Line 1</td><td>Jan&ndash;Mar</td><td>14 hours a month</td><td>Downtime log</td><td>Project owner</td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table></div>
+      <h3>Alert rule sheet</h3>
+      <div class="g-table"><table>
+        <tr><th>Machine and reading</th><th>Mode</th><th>Average</th><th>Std. dev.</th><th>Limit</th><th>Checks in a row</th><th>First check</th><th>Version and date</th></tr>
+        <tr><td>P-101 vibration, mm/s</td><td>Production</td><td>2.1</td><td>0.2</td><td>2.7</td><td>3</td><td>Listen at the bearing, confirm flow</td><td>v1, 5 Apr</td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table></div>
+      <h3>Alert log</h3>
+      <div class="g-table"><table>
+        <tr><th>Date and time</th><th>Machine</th><th>State</th><th>Reading and limit</th><th>Rule version</th><th>Responder</th><th>Finding</th><th>Result</th><th>Work order</th></tr>
+        <tr><td>18 Apr, 09:40</td><td>P-101</td><td>Advisory</td><td>2.9 / 2.7</td><td>v1</td><td>A. Technician</td><td>Bearing dry, regreased</td><td>Fault confirmed</td><td>WO-0231</td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table></div>
+      <h3>Monthly review</h3>
+      <div class="g-table"><table>
+        <tr><th>Month</th><th>Alerts</th><th>Faults confirmed</th><th>No fault found</th><th>Sensor problems</th><th>Unresolved</th><th>Missed failures</th><th>Rule changes</th></tr>
+        <tr><td>April</td><td>9</td><td>4</td><td>3</td><td>1</td><td>1</td><td>0</td><td>P-101 limit raised to v2</td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table></div>
+
+      <h2 id="limits">Limits and safety</h2>
+      <p>This guide gives general information. It does not replace the equipment manufacturer&rsquo;s instructions, a qualified engineer&rsquo;s judgment, or the laws and codes that apply to your plant.</p>
+      <ul>
+        <li>AOMS does not predict the date of a failure. It shows when a machine has moved away from its normal condition.</li>
+        <li>Some failures give no warning, or happen too fast for monitoring to help. Keep your planned maintenance and your safety systems.</li>
+        <li>The limits here are starting examples. Test and adjust them on your own machines.</li>
+        <li>Results vary by plant. Measure your own baseline and judge by that.</li>
+        <li>Electrical work and work on moving machinery can kill. Follow lockout/tagout and electrical safety rules, including OSHA 29 CFR 1910.147 and NFPA 70E, and use qualified people.</li>
+      </ul>
+
+      <h2 id="help">Where to get help</h2>
+      <p>The national <a href="https://www.nist.gov/mep" target="_blank" rel="noopener">Manufacturing Extension Partnership (MEP)</a> supports small and medium-sized manufacturers in the United States. Find your local center or call (800) MEP-4MFG.</p>
+      <p>To ask a question about this guide, or to share how it worked in your plant, <a href="contact.html">contact Richard Kudjo Akrong</a>.</p>
+
+      <h2>References</h2>
+      <ul class="g-refs">
+        <li>Musa, H., Akrong, R. K., Kumar, C., and Sapian, M. S. M. (2026). An ISO 13,374-aligned framework for industrial condition monitoring and maintenance integration: multi-site observational evidence from food processing. <em>The International Journal of Advanced Manufacturing Technology</em>. <a href="https://doi.org/10.1007/s00170-026-19424-4" target="_blank" rel="noopener">doi:10.1007/s00170-026-19424-4</a></li>
+        <li>Akrong, R. K. (2026). Integrated Competitiveness Model for Food Manufacturing: An Enhanced Six-Domain Framework Bridging Industry 4.0 and Industry 5.0. <em>The International Journal of Advanced Manufacturing Technology</em>, 145, 3455&ndash;3467. <a href="https://doi.org/10.1007/s00170-026-18521-8" target="_blank" rel="noopener">doi:10.1007/s00170-026-18521-8</a></li>
+        <li>U.S. Food and Drug Administration. 21 CFR Part 117, preventive controls for human food.</li>
+        <li>National Institute of Standards and Technology (2023). Guide to Operational Technology (OT) Security, SP 800-82 Rev. 3.</li>
+        <li>Standards mentioned or used in the published method: ISO 13374 (condition monitoring data), ISO 20816-3 (machine vibration), IEEE 1415 (motor testing), ANSI/ISA-18.2 (alarm management), and ANSI/ISA-62443-2-1 (control system security).</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- PAGE NAV -->
+  <div class="page-nav">
+    <div class="page-nav-inner">
+      <a href="projects.html">&#8592; Projects</a>
+      <a href="contact.html">Contact &#8594;</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Industrial Automation &amp; Electrical Engineering Leader
+      &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
+    <p style="margin-top:0.5rem; font-size: 0.7rem; opacity: 0.5;">Woodbridge, Virginia, USA</p>
+  </footer>
+
+</body>
+</html>

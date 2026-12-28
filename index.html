@@ -496,6 +496,14 @@
     h1          { animation: fadeUp 0.5s ease both; animation-delay: 0.2s; }
     .hero-subtitle { animation: fadeUp 0.5s ease both; animation-delay: 0.35s; }
     .hero-cta-row  { animation: fadeUp 0.5s ease both; animation-delay: 0.5s; }
+    /* MOBILE NAV */
+    @media (max-width: 640px) {
+      nav { height: auto; flex-wrap: wrap; padding: 0.7rem 1rem; gap: 0.4rem; }
+      .nav-links { flex-wrap: wrap; gap: 0.35rem 0.9rem !important; }
+      .nav-links a { font-size: 0.7rem !important; }
+      .hero { padding-top: 150px !important; }
+      .page-header { padding-top: 160px !important; }
+    }
   </style>
 </head>
 <body>
@@ -509,6 +517,7 @@
       <li><a href="frameworks.html">Frameworks</a></li>
       <li><a href="research.html">Research</a></li>
       <li><a href="projects.html">Projects</a></li>
+      <li><a href="guide.html">Guide</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
@@ -518,7 +527,7 @@
     <div class="hero-grid-bg"></div>
     <div class="hero-glow"></div>
     <div class="hero-inner">
-      <div class="hero-tag">Senior Electrical &amp; Industrial Automation Engineer</div>
+      <div class="hero-tag">Industrial Automation &middot; Manufacturing Systems &middot; Predictive Maintenance</div>
       <h1>Richard<br>Kudjo <span>Akrong</span></h1>
       <p class="hero-subtitle">
         Advancing intelligent automation and secure system architectures
@@ -538,7 +547,7 @@
     <div class="cred-bar-inner">
       <span class="cred-item">IEEE Senior Member</span>
       <span class="cred-item">ISA Senior Member</span>
-      <span class="cred-item">IECEx Certified</span>
+      <span class="cred-item">IECEx</span>
       <span class="cred-item">OSHA 30-Hour</span>
       <span class="cred-item">PMP</span>
       <span class="cred-item">28 Projects</span>
@@ -713,13 +722,20 @@
           </div>
           <span class="plc-arrow">&#8594;</span>
         </a>
+        <a href="guide.html" class="page-link-card" style="grid-column:1/-1;border-color:var(--gold-dim);">
+          <div class="plc-left">
+            <div class="plc-label">Free Resource</div>
+            <div class="plc-title">AOMS &amp; ICM Implementation Guide for Small Food Plants</div>
+          </div>
+          <span class="plc-arrow">&#8594;</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Senior Electrical &amp; Industrial Automation Engineer
+    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Industrial Automation &amp; Electrical Engineering Leader
       &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
     <p style="margin-top:0.5rem; font-size: 0.7rem; opacity: 0.5;">
       Woodbridge, Virginia, USA

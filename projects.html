@@ -778,6 +778,14 @@
     .page-tag   { animation: fadeUp 0.45s ease both 0.1s; }
     h1          { animation: fadeUp 0.45s ease both 0.2s; }
     .page-intro { animation: fadeUp 0.45s ease both 0.32s; }
+    /* MOBILE NAV */
+    @media (max-width: 640px) {
+      nav { height: auto; flex-wrap: wrap; padding: 0.7rem 1rem; gap: 0.4rem; }
+      .nav-links { flex-wrap: wrap; gap: 0.35rem 0.9rem !important; }
+      .nav-links a { font-size: 0.7rem !important; }
+      .hero { padding-top: 150px !important; }
+      .page-header { padding-top: 160px !important; }
+    }
   </style>
 </head>
 <body>
@@ -798,6 +806,7 @@
       <li><a href="frameworks.html">Frameworks</a></li>
       <li><a href="research.html">Research</a></li>
       <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="guide.html">Guide</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
@@ -853,7 +862,7 @@
           <div class="cs-header-left">
             <div class="cs-tag">Deployment Period</div>
             <h3>Wilmar Africa &mdash; Regional Automation Program</h3>
-            <div class="cs-sub">2018 &mdash; 2024 &nbsp;|&nbsp; West and North Africa &nbsp;|&nbsp; 14+ Facilities &nbsp;|&nbsp; 160+ Workforce</div>
+            <div class="cs-sub">2018 &mdash; 2024 &nbsp;|&nbsp; West and North Africa &nbsp;|&nbsp; 14 Facilities</div>
           </div>
           <div class="cs-badges">
             <span class="cs-badge">AOMS Deployed</span>
@@ -900,16 +909,16 @@
               <div class="ol">Product waste rate, reduced from 12% baseline across production lines.</div>
             </div>
             <div class="outcome-cell">
-              <div class="ov">90%</div>
-              <div class="ol">Reduction in emergency repair incidents at select facilities.</div>
+              <div class="ov">12 min</div>
+              <div class="ol">Margarine-line changeover time, shortened from 45 minutes.</div>
             </div>
             <div class="outcome-cell">
-              <div class="ov">40%</div>
-              <div class="ol">Extension in equipment asset life across the network.</div>
+              <div class="ov">$1.25M</div>
+              <div class="ol">Annual energy savings across the 14-facility network.</div>
             </div>
             <div class="outcome-cell">
-              <div class="ov">20%</div>
-              <div class="ol">Reduction in operating costs through engineering standardization across 14 sites.</div>
+              <div class="ov">60+</div>
+              <div class="ol">Engineers and technicians trained in PLC programming, SCADA, vibration analysis, and alarm management.</div>
             </div>
           </div>
         </div>
@@ -1019,20 +1028,12 @@
           </div>
           <div class="oa-body">
             <div class="oa-metric">
-              <div class="am">85%</div>
-              <div class="al">Reduction in electrical injury rates following remote switchgear deployment</div>
+              <div class="am">11 kV / 33 kV</div>
+              <div class="al">Remote operation introduced for medium-voltage switchgear to support electrical safety</div>
             </div>
             <div class="oa-metric">
-              <div class="am">Zero</div>
-              <div class="al">Arc flash incidents recorded after remote operation systems were deployed at 11 kV and 33 kV switchgear</div>
-            </div>
-            <div class="oa-metric">
-              <div class="am">1.2 MW</div>
-              <div class="al">Energy savings at a single facility from integrated safety and energy automation</div>
-            </div>
-            <div class="oa-metric">
-              <div class="am">22%</div>
-              <div class="al">Facility energy consumption reduction at the same site</div>
+              <div class="am">Solar PV</div>
+              <div class="al">Integrated with automated switching to support energy resilience</div>
             </div>
           </div>
         </div>
@@ -1045,8 +1046,8 @@
           </div>
           <div class="oa-body">
             <div class="oa-metric">
-              <div class="am">1,200</div>
-              <div class="al">Metric tons per day plant throughput, increased from 1,000 without infrastructure expansion</div>
+              <div class="am">45 &rarr; 12 min</div>
+              <div class="al">Margarine-line changeover time, alongside product waste cut from 12% to 4%</div>
             </div>
             <div class="oa-metric">
               <div class="am">&#177;0.2%</div>
@@ -1118,16 +1119,6 @@
           <h4>Schneider Electric Power Logic</h4>
           <p>Energy metering and power quality monitoring integrated across all facilities. Provided the real-time data foundation for the power factor correction work that eliminated $450,000 in annual utility demand penalties.</p>
         </div>
-        <div class="tech-card">
-          <div class="tc-label">Operations &amp; Reporting</div>
-          <h4>Proficy &amp; Power BI</h4>
-          <p>Industrial data platforms and Power BI dashboards supporting operational visibility, performance analysis, KPI reporting, and management decisions.</p>
-        </div>
-        <div class="tech-card">
-          <div class="tc-label">Calibration</div>
-          <h4>BEAMEX Calibration Systems</h4>
-          <p>Instrument calibration practices supporting measurement reliability and maintenance across production and utility systems.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -1143,32 +1134,32 @@
         <div class="tech-card">
           <div class="tc-label">Energy &mdash; 13 African Countries</div>
           <h4>Regional Solar Energy Integration Program</h4>
-          <p>Integrated solar PV with automated switching, achieving up to 35% grid independence and major energy-cost reduction.</p>
+          <p>Solar PV integration with automated switching across projects in 13 African countries.</p>
         </div>
         <div class="tech-card">
-          <div class="tc-label">Data &mdash; Africa-Wide</div>
+          <div class="tc-label">Data &mdash; Regional Facilities</div>
           <h4>Process Information Management Systems (PIMS)</h4>
-          <p>Multi-facility performance monitoring deployed across manufacturing facilities throughout the region.</p>
+          <p>Performance monitoring deployed across regional manufacturing facilities.</p>
         </div>
         <div class="tech-card">
           <div class="tc-label">Inventory &mdash; 6 African Countries</div>
           <h4>Automated Tank Gauging Systems</h4>
-          <p>Improved inventory accuracy from about &plusmn;2% to &plusmn;0.2%.</p>
+          <p>Projects in six African countries, with reported inventory accuracy improving from about &plusmn;2% to &plusmn;0.2%.</p>
         </div>
         <div class="tech-card">
           <div class="tc-label">Logistics &mdash; 6 Regional Sites</div>
           <h4>Unmanned Weighbridge System Automation</h4>
-          <p>Automated weighbridge operations, cutting labor costs by about 40%.</p>
+          <p>Automation of unmanned weighbridge operations across six regional sites.</p>
         </div>
         <div class="tech-card">
-          <div class="tc-label">Processing &mdash; Indonesia, Malaysia, Ghana, South Africa, Zambia</div>
+          <div class="tc-label">Processing &mdash; Indonesia, Ghana, South Africa, Zambia</div>
           <h4>Solvent Extraction Plant Projects</h4>
           <p>Automation of solvent extraction plants in hazardous-area environments.</p>
         </div>
         <div class="tech-card">
           <div class="tc-label">Packaging &mdash; Ghana, C&ocirc;te d&rsquo;Ivoire</div>
           <h4>Automated Margarine &amp; Rice Bagging Lines</h4>
-          <p>Automated packaging lines delivering about 30% efficiency improvement.</p>
+          <p>Automated margarine and rice bagging lines in Ghana and C&ocirc;te d&rsquo;Ivoire.</p>
         </div>
         <div class="tech-card">
           <div class="tc-label">Environment &mdash; Ghana, Uganda, Morocco, South Africa, Zimbabwe</div>
@@ -1310,7 +1301,7 @@
         <div class="val-card">
           <div class="vc-role">Safety, Health &amp; Sustainability Manager</div>
           <div class="vc-org">Olam Agri Nigeria (formerly Wilmar Africa)</div>
-          <p>Confirmed arc flash elimination, 85% injury rate reduction, 1.2 MW energy savings, 22% facility consumption reduction, and throughput increase from 1,000 to 1,200 metric tons per day without infrastructure expansion.</p>
+          <p>Confirmed the safety and energy improvements from remote switchgear operation and integrated automation at a major processing site.</p>
         </div>
 
         <div class="val-card">
@@ -1379,7 +1370,7 @@
         <div class="us-card">
           <div class="uc-num">REASON 01</div>
           <h4>Same Platforms</h4>
-          <p>Siemens S7-1500 / WinCC, Allen-Bradley ControlLogix / CompactLogix, OSIsoft PI Historian, and Proficy are the same control and data systems that run U.S. food plants.</p>
+          <p>Siemens S7-1500 / WinCC, Allen-Bradley ControlLogix / CompactLogix, OSIsoft PI Historian, and Schneider Electric PowerLogic are the same control and data systems that run U.S. food plants.</p>
         </div>
         <div class="us-card">
           <div class="uc-num">REASON 02</div>
@@ -1399,13 +1390,13 @@
   <div class="page-nav">
     <div class="page-nav-inner">
       <a href="research.html">&#8592; Research</a>
-      <a href="contact.html">Contact &#8594;</a>
+      <a href="guide.html">Implementation Guide &#8594;</a>
     </div>
   </div>
 
   <!-- FOOTER -->
   <footer>
-    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Senior Electrical &amp; Industrial Automation Engineer
+    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Industrial Automation &amp; Electrical Engineering Leader
       &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
     <p style="margin-top:0.5rem; font-size: 0.7rem; opacity: 0.5;">Woodbridge, Virginia, USA</p>
   </footer>

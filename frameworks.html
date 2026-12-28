@@ -586,6 +586,14 @@
     .page-tag   { animation: fadeUp 0.45s ease both 0.1s; }
     h1          { animation: fadeUp 0.45s ease both 0.2s; }
     .page-intro { animation: fadeUp 0.45s ease both 0.32s; }
+    /* MOBILE NAV */
+    @media (max-width: 640px) {
+      nav { height: auto; flex-wrap: wrap; padding: 0.7rem 1rem; gap: 0.4rem; }
+      .nav-links { flex-wrap: wrap; gap: 0.35rem 0.9rem !important; }
+      .nav-links a { font-size: 0.7rem !important; }
+      .hero { padding-top: 150px !important; }
+      .page-header { padding-top: 160px !important; }
+    }
   </style>
 </head>
 <body>
@@ -599,6 +607,7 @@
       <li><a href="frameworks.html" class="active">Frameworks</a></li>
       <li><a href="research.html">Research</a></li>
       <li><a href="projects.html">Projects</a></li>
+      <li><a href="guide.html">Guide</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
@@ -721,11 +730,11 @@
         </div>
         <div class="metric-chip">
           <div class="mn">45%</div>
-          <div class="ml">Reduction in unplanned downtime, sustained over 6-year record</div>
+          <div class="ml">Reduction in unplanned downtime, about 40 to 45%</div>
         </div>
         <div class="metric-chip">
-          <div class="mn">90%</div>
-          <div class="ml">Reduction in emergency repair incidents at select facilities</div>
+          <div class="mn">96.25%</div>
+          <div class="ml">Work order completion across 267 orders in an 18-month multi-site validation</div>
         </div>
       </div>
 
@@ -832,7 +841,7 @@
         <div class="domain-card">
           <div class="domain-num">DOMAIN 03</div>
           <h4>Safety and Compliance</h4>
-          <p>Remote operation systems for medium-voltage switchgear, arc flash elimination, and FSMA preventive control documentation aligned with 21 CFR Parts 117 and 507. AOMS audit trail architecture directly satisfies FDA FSMA documentation requirements.</p>
+          <p>Remote operation of medium-voltage switchgear to support electrical safety, and FSMA preventive control documentation aligned with 21 CFR Parts 117 and 507. AOMS audit trail architecture directly satisfies FDA FSMA documentation requirements.</p>
         </div>
         <div class="domain-card">
           <div class="domain-num">DOMAIN 04</div>
@@ -877,6 +886,19 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="section-inner">
+      <a href="guide.html" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;background:var(--bg2);border:1px solid var(--gold-dim);border-radius:4px;padding:1.4rem 1.6rem;">
+        <span>
+          <span style="display:block;font-family:var(--font-mono);font-size:0.65rem;color:var(--gold);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.4rem;">Free Implementation Guide</span>
+          <span style="display:block;color:var(--white);font-weight:600;font-size:1rem;margin-bottom:0.3rem;">Put AOMS and ICM to work in a small food plant</span>
+          <span style="display:block;color:var(--muted);font-size:0.85rem;line-height:1.7;">Seven steps, worked examples, a 24-hour technician curriculum, and ready-to-use templates.</span>
+        </span>
+        <span style="color:var(--gold);font-size:1.2rem;">&#8594;</span>
+      </a>
     </div>
   </section>
 
@@ -931,7 +953,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Senior Electrical &amp; Industrial Automation Engineer
+    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Industrial Automation &amp; Electrical Engineering Leader
       &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
     <p style="margin-top:0.5rem; font-size: 0.7rem; opacity: 0.5;">Woodbridge, Virginia, USA</p>
   </footer>

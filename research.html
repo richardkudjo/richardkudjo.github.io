@@ -449,6 +449,14 @@
     .page-tag   { animation: fadeUp 0.45s ease both 0.1s; }
     h1          { animation: fadeUp 0.45s ease both 0.2s; }
     .page-intro { animation: fadeUp 0.45s ease both 0.32s; }
+    /* MOBILE NAV */
+    @media (max-width: 640px) {
+      nav { height: auto; flex-wrap: wrap; padding: 0.7rem 1rem; gap: 0.4rem; }
+      .nav-links { flex-wrap: wrap; gap: 0.35rem 0.9rem !important; }
+      .nav-links a { font-size: 0.7rem !important; }
+      .hero { padding-top: 150px !important; }
+      .page-header { padding-top: 160px !important; }
+    }
   </style>
 </head>
 <body>
@@ -462,6 +470,7 @@
       <li><a href="frameworks.html">Frameworks</a></li>
       <li><a href="research.html" class="active">Research</a></li>
       <li><a href="projects.html">Projects</a></li>
+      <li><a href="guide.html">Guide</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
@@ -723,12 +732,12 @@
         <div class="service-card">
           <span class="service-icon">REVIEW</span>
           <div>
-            <h3>Peer Reviewer &mdash; IEEE Access / Web of Science</h3>
+            <h3>Peer Reviewer &mdash; ISA Transactions &amp; IEEE Access</h3>
             <p>
-              Invited by journal editors to evaluate submitted manuscripts in industrial
-              automation, control systems, and energy efficiency. This role places independent
-              judgment at the gate of what advances the published engineering knowledge base.
-              Peer review record verified on Web of Science.
+              16 completed manuscript reviews for ISA Transactions (March&ndash;December 2026), and
+              22 review records covering 16 manuscripts for IEEE Access, as shown in his Web of Science
+              profile. This role places independent judgment at the gate of what advances the
+              published engineering knowledge base.
             </p>
           </div>
         </div>
@@ -736,11 +745,10 @@
         <div class="service-card">
           <span class="service-icon">JUDGE</span>
           <div>
-            <h3>Competition &amp; Science Fair Judge &mdash; IEEE Future City, Regional &amp; State Fairs</h3>
+            <h3>Science &amp; Engineering Fair Judge &mdash; Regional &amp; State, Virginia</h3>
             <p>
-              Judge for the IEEE Future City competition, the Prince William-Manassas Regional
-              Science and Engineering Fair, and the Virginia State Science and Engineering Fair,
-              assessing student research and design projects.
+              Judge for the Virginia State Science and Engineering Fair and the Prince
+              William-Manassas Regional Science and Engineering Fair, assessing student research projects.
               Reflects a direct contribution to STEM advancement in the United States
               beyond professional and academic practice. Confirmed by Certificate of Appreciation.
             </p>
@@ -761,7 +769,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Senior Electrical &amp; Industrial Automation Engineer
+    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Industrial Automation &amp; Electrical Engineering Leader
       &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
     <p style="margin-top:0.5rem; font-size: 0.7rem; opacity: 0.5;">Woodbridge, Virginia, USA</p>
   </footer>

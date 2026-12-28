@@ -436,6 +436,14 @@
     .page-tag   { animation: fadeUp 0.45s ease both 0.1s; }
     h1          { animation: fadeUp 0.45s ease both 0.2s; }
     .page-intro { animation: fadeUp 0.45s ease both 0.32s; }
+    /* MOBILE NAV */
+    @media (max-width: 640px) {
+      nav { height: auto; flex-wrap: wrap; padding: 0.7rem 1rem; gap: 0.4rem; }
+      .nav-links { flex-wrap: wrap; gap: 0.35rem 0.9rem !important; }
+      .nav-links a { font-size: 0.7rem !important; }
+      .hero { padding-top: 150px !important; }
+      .page-header { padding-top: 160px !important; }
+    }
   </style>
 </head>
 <body>
@@ -449,6 +457,7 @@
       <li><a href="frameworks.html">Frameworks</a></li>
       <li><a href="research.html">Research</a></li>
       <li><a href="projects.html">Projects</a></li>
+      <li><a href="guide.html">Guide</a></li>
       <li><a href="contact.html" class="active">Contact</a></li>
     </ul>
   </nav>
@@ -579,7 +588,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Senior Electrical &amp; Industrial Automation Engineer
+    <p>Richard Kudjo Akrong &nbsp;|&nbsp; Industrial Automation &amp; Electrical Engineering Leader
       &nbsp;|&nbsp; Woodbridge, Virginia, USA</p>
     <p style="margin-top: 0.5rem; font-size: 0.7rem; opacity: 0.5;">
       IEEE Senior Member &nbsp;|&nbsp; ISA Senior Member &nbsp;|&nbsp; PMP &nbsp;|&nbsp; IECEx &nbsp;|&nbsp; OSHA &nbsp;|&nbsp; NFPA
